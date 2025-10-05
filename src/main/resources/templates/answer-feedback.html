@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Answer Feedback</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Question <span th:text="${questionIndex}"></span> of <span th:text="${totalQuestions}"></span></h2>
+    <div th:if="${isCorrect}">
+        <p style="color:green;">Correct!</p>
+    </div>
+    <div th:if="${!isCorrect}">
+        <p style="color:red;">Wrong! The correct answer was option <span th:text="${correctOptionIndex + 1}"></span>.</p>
+    </div>
+    <form th:action="@{/quizflow/question}" method="get">
+        <button type="submit">Next Question</button>
+    </form>
+</div>
+</body>
+</html>

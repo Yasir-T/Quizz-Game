@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Take Quiz</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Question <span th:text="${questionIndex}"></span> of <span th:text="${totalQuestions}"></span></h2>
+    <p th:text="${question.text}"></p>
+    <form th:action="@{/quizflow/answer}" method="post">
+        <ul>
+            <li th:each="option, iterStat : ${options}">
+                <input type="radio" th:id="'option' + ${iterStat.index}" name="selectedOptionIndex" th:value="${iterStat.index}" required>
+                <label th:for="'option' + ${iterStat.index}" th:text="${option.text}"></label>
+            </li>
+        </ul>
+        <button type="submit">Submit Answer</button>
+    </form>
+</div>
+</body>
+</html>
